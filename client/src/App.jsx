@@ -1,20 +1,32 @@
 import { useEffect, useState } from 'react';
+import AuthForm from './AuthForm.jsx';
+import { api } from './api.js';
 
 export default function App() {
-  const [health, setHealth] = useState({ status: 'checking...', database: 'checking...' });
+  const [status, setStatus] = useState('loading');
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then(setHealth)
-      .catch(() => setHealth({ status: 'unreachable', database: 'unknown' }));
+    api('/api/auth/me')
+      .then((data) => setStatus(data.status))
+      .catch(() => setStatus('anonymous'));
   }, []);
+
+  async function logout() {
+    await api('/api/auth/logout', {});
+    setStatus('anonymous');
+  }
 
   return (
     <main>
       <h1>Expense Tracker</h1>
-      <p>Server: {health.status}</p>
-      <p>Database: {health.database}</p>
+      {status === 'loading' && <p>Loading...</p>}
+      {status === 'anonymous' && <AuthForm onDone={setStatus} />}
+      {status === 'mfa_required' && (
+        <>
+          <p>Password accepted. The 6-digit code step is not built yet.</p>
+          <button onClick={logout}>Log out</button>
+        </>
+      )}
     </main>
   );
 }

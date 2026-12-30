@@ -1,5 +1,7 @@
 const request = require('supertest');
-const app = require('../src/app');
+const createApp = require('../src/app');
+
+const app = createApp();
 
 test('health check returns ok', async () => {
   const res = await request(app).get('/api/health');

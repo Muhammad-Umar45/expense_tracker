@@ -2,7 +2,7 @@
 
 A MERN web app for recording personal spending, with multi-factor authentication.
 
-**Status:** project setup. Sign-up, login, MFA and expenses are not built yet.
+**Status:** sign-up, password check and logout work. MFA and expenses are not built yet.
 
 ## Documents
 - [Plan and user stories](docs/user-stories.md)
