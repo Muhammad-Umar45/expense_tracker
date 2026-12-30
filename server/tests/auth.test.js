@@ -38,8 +38,8 @@ test('correct password still requires MFA, and logout ends the session', async (
   const agent = request.agent(createApp());
 
   const res = await agent.post('/api/auth/login').send(login);
-  expect(res.body).toEqual({ status: 'mfa_required' });
-  expect((await agent.get('/api/auth/me')).body.status).toBe('mfa_required');
+  expect(res.body).toEqual({ status: 'mfa_setup_required' });
+  expect((await agent.get('/api/auth/me')).body.status).toBe('mfa_setup_required');
 
   await agent.post('/api/auth/logout');
   expect((await agent.get('/api/auth/me')).body.status).toBe('anonymous');

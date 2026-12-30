@@ -7,6 +7,7 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true, select: false },
     mfaSecret: { type: String, select: false },
     mfaEnabled: { type: Boolean, default: false },
+    mfaLastStep: { type: Number }, // stops a code being used twice
   },
   { timestamps: true }
 );

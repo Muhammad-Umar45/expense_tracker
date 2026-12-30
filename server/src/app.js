@@ -3,6 +3,7 @@ const express = require('express');
 const session = require('express-session');
 const mongoose = require('mongoose');
 const createAuthRouter = require('./routes/auth');
+const createMfaRouter = require('./routes/mfa');
 
 function createApp({ sessionStore } = {}) {
   const isProduction = process.env.NODE_ENV === 'production';
@@ -33,6 +34,7 @@ function createApp({ sessionStore } = {}) {
     })
   );
   app.use('/api/auth', createAuthRouter());
+  app.use('/api/mfa', createMfaRouter());
 
   // Unknown API routes return JSON, not the React page
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));

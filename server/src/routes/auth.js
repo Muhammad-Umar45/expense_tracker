@@ -14,14 +14,23 @@ function readCredentials(body = {}) {
   return { email: email.trim().toLowerCase(), password };
 }
 
+function sessionStatus(req) {
+  if (req.session.userId) return 'authenticated';
+  if (!req.session.pendingUserId) return 'anonymous';
+  return req.session.needsMfaSetup ? 'mfa_setup_required' : 'mfa_required';
+}
+
 // The password was correct, but the user is not logged in until the MFA code is checked
-function startPendingSession(req, userId) {
+function startPendingSession(req, user) {
   return new Promise((resolve, reject) => {
     // A new session ID prevents session fixation
     req.session.regenerate((err) => {
       if (err) return reject(err);
-      req.session.pendingUserId = String(userId);
-      resolve();
+      req.session.pendingUserId = String(user._id);
+      req.session.needsMfaSetup = !user.mfaEnabled;
+      // Only 5 minutes to enter the code
+      req.session.cookie.maxAge = 5 * 60 * 1000;
+      resolve(sessionStatus(req));
     });
   });
 }
@@ -47,8 +56,8 @@ function createAuthRouter() {
     try {
       const passwordHash = await bcrypt.hash(input.password, 12);
       const user = await User.create({ email: input.email, passwordHash });
-      await startPendingSession(req, user._id);
-      res.status(201).json({ status: 'mfa_required' });
+      const status = await startPendingSession(req, user);
+      res.status(201).json({ status });
     } catch (err) {
       // 11000 is MongoDB's duplicate key error
       if (err.code === 11000) {
@@ -68,12 +77,12 @@ function createAuthRouter() {
       return res.status(401).json({ error: 'Wrong email or password' });
     }
 
-    await startPendingSession(req, user._id);
-    res.json({ status: 'mfa_required' });
+    const status = await startPendingSession(req, user);
+    res.json({ status });
   });
 
   router.get('/me', (req, res) => {
-    res.json({ status: req.session.pendingUserId ? 'mfa_required' : 'anonymous' });
+    res.json({ status: sessionStatus(req) });
   });
 
   router.post('/logout', (req, res, next) => {
