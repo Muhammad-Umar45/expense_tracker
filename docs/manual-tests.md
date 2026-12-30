@@ -25,3 +25,14 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 | 12 | Enter the correct code | "You are logged in" |pass |
 | 13 | Log out and reuse the same code at once | "Code already used" |pass |
 | 14 | Enter 5 wrong codes, then another | "Too many wrong codes" |pass |
+
+## Expenses
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 15 | Add an expense of 250.50 | It is listed and the total is Rs 250.50 |pass |
+| 16 | Add a second expense of 100 | Total is Rs 350.50 |pass |
+| 17 | Delete one and confirm | It disappears and the total updates |pass |
+| 18 | Add an expense dated last month | It is shown under that month |pass |
+| 19 | Refresh the page | Expenses are still there |pass |
+| 20 | Log in as another user | The first user's expenses are not shown |pass |
