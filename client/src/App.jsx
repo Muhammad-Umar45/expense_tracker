@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import AuthForm from './AuthForm.jsx';
 import MfaStep from './MfaStep.jsx';
+import Dashboard from './Dashboard.jsx';
 import { api } from './api.js';
 
 export default function App() {
@@ -11,6 +12,9 @@ export default function App() {
       .then((data) => setStatus(data.status))
       .catch(() => setStatus('anonymous'));
   }, []);
+
+  // Used when the server says the session has expired
+  const endSession = useCallback(() => setStatus('anonymous'), []);
 
   async function logout() {
     await api('/api/auth/logout', {});
@@ -25,7 +29,7 @@ export default function App() {
       {(status === 'mfa_setup_required' || status === 'mfa_required') && (
         <MfaStep needsSetup={status === 'mfa_setup_required'} onDone={setStatus} />
       )}
-      {status === 'authenticated' && <p>You are logged in. Expenses are coming next.</p>}
+      {status === 'authenticated' && <Dashboard onSessionEnd={endSession} />}
       {status !== 'loading' && status !== 'anonymous' && (
         <p>
           <button onClick={logout}>Log out</button>
