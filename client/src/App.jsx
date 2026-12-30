@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import AuthForm from './AuthForm.jsx';
+import MfaStep from './MfaStep.jsx';
 import { api } from './api.js';
 
 export default function App() {
@@ -21,11 +22,14 @@ export default function App() {
       <h1>Expense Tracker</h1>
       {status === 'loading' && <p>Loading...</p>}
       {status === 'anonymous' && <AuthForm onDone={setStatus} />}
-      {status === 'mfa_required' && (
-        <>
-          <p>Password accepted. The 6-digit code step is not built yet.</p>
+      {(status === 'mfa_setup_required' || status === 'mfa_required') && (
+        <MfaStep needsSetup={status === 'mfa_setup_required'} onDone={setStatus} />
+      )}
+      {status === 'authenticated' && <p>You are logged in. Expenses are coming next.</p>}
+      {status !== 'loading' && status !== 'anonymous' && (
+        <p>
           <button onClick={logout}>Log out</button>
-        </>
+        </p>
       )}
     </main>
   );
