@@ -1,0 +1,37 @@
+# Expense Tracker
+
+A MERN web app for recording personal spending, with multi-factor authentication.
+
+**Status:** project setup. Sign-up, login, MFA and expenses are not built yet.
+
+## Documents
+- [Plan and user stories](docs/user-stories.md)
+- [Design](docs/design.md)
+
+## Project layout
+| Folder | Contents |
+|---|---|
+| `client/` | React frontend (Vite) |
+| `server/` | Express backend and MongoDB models |
+| `docs/` | Plan and design |
+
+## Running locally
+Needs Node.js 22.9 or newer, and MongoDB (local or hosted).
+
+```bash
+npm run install-all
+cp server/.env.example server/.env   # then check MONGODB_URI
+npm test
+npm run build
+npm start                            # http://localhost:3000
+```
+
+While developing, run `npm start` in one terminal and `npm --prefix client run dev` in another.
+
+## Hosting
+Planned: Azure App Service, Azure DocumentDB and GitHub Actions.
+
+## AI tools used
+| Tool | Used for |
+|---|---|
+| Claude | Planning, first drafts of the documents and project skeleton |
