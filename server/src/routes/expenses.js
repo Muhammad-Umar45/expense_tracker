@@ -17,6 +17,23 @@ function toDate(value) {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value) ? date : null;
 }
 
+// Checks the fields of a new or edited expense
+function readExpense(body = {}) {
+  const { amount, category, date, note = '' } = body;
+  const paisa = toPaisa(amount);
+  const day = toDate(date);
+
+  if (!paisa) return { error: 'Enter an amount above 0' };
+  if (!Expense.schema.path('category').enumValues.includes(category)) {
+    return { error: 'Choose a category' };
+  }
+  if (!day) return { error: 'Choose a date' };
+  if (typeof note !== 'string' || note.length > 200) {
+    return { error: 'Note must be 200 characters or fewer' };
+  }
+  return { values: { amount: paisa, category, date: day, note } };
+}
+
 function createExpenseRouter() {
   const router = express.Router();
   router.use(requireAuth);
@@ -39,27 +56,27 @@ function createExpenseRouter() {
   });
 
   router.post('/', async (req, res) => {
-    const { amount, category, date, note = '' } = req.body || {};
-    const paisa = toPaisa(amount);
-    const day = toDate(date);
-    const categories = Expense.schema.path('category').enumValues;
-
-    if (!paisa) return res.status(400).json({ error: 'Enter an amount above 0' });
-    if (!categories.includes(category)) return res.status(400).json({ error: 'Choose a category' });
-    if (!day) return res.status(400).json({ error: 'Choose a date' });
-    if (typeof note !== 'string' || note.length > 200) {
-      return res.status(400).json({ error: 'Note must be 200 characters or fewer' });
-    }
+    const { values, error } = readExpense(req.body);
+    if (error) return res.status(400).json({ error });
 
     // The owner comes from the session, never from the request body
-    const expense = await Expense.create({
-      userId: req.session.userId,
-      amount: paisa,
-      category,
-      date: day,
-      note,
-    });
+    const expense = await Expense.create({ userId: req.session.userId, ...values });
     res.status(201).json({ expense });
+  });
+
+  router.put('/:id', async (req, res) => {
+    const { values, error } = readExpense(req.body);
+    if (error) return res.status(400).json({ error });
+
+    // Filtering on userId stops one user changing another user's expense
+    const expense = mongoose.isValidObjectId(req.params.id)
+      ? await Expense.findOneAndUpdate({ _id: req.params.id, userId: req.session.userId }, values, {
+          returnDocument: 'after',
+          runValidators: true,
+        })
+      : null;
+    if (!expense) return res.status(404).json({ error: 'Expense not found' });
+    res.json({ expense });
   });
 
   router.delete('/:id', async (req, res) => {

@@ -88,3 +88,26 @@ test('delete is limited to my own expense', async () => {
   expect(res.status).toBe(404);
   expect(remove).toHaveBeenCalledWith({ _id: id, userId: 'user1' });
 });
+
+const id = '507f1f77bcf86cd799439011';
+
+test('edits only my own expense', async () => {
+  const update = jest.spyOn(Expense, 'findOneAndUpdate').mockResolvedValue({ _id: id });
+  const agent = await fullLogin();
+  const res = await agent.put(`/api/expenses/${id}`).send({ ...valid, userId: 'someone-else' });
+  expect(res.status).toBe(200);
+  expect(update.mock.calls[0][0]).toEqual({ _id: id, userId: 'user1' });
+  expect(update.mock.calls[0][1]).not.toHaveProperty('userId');
+});
+
+test('editing an expense that is not mine gives 404', async () => {
+  jest.spyOn(Expense, 'findOneAndUpdate').mockResolvedValue(null);
+  const agent = await fullLogin();
+  expect((await agent.put(`/api/expenses/${id}`).send(valid)).status).toBe(404);
+});
+
+test('editing rejects a bad amount', async () => {
+  const agent = await fullLogin();
+  const res = await agent.put(`/api/expenses/${id}`).send({ ...valid, amount: '-1' });
+  expect(res.status).toBe(400);
+});
