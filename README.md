@@ -2,7 +2,7 @@
 
 A MERN web app for recording personal spending, with multi-factor authentication.
 
-**Status:** sign-up, MFA login and expenses work locally. Not deployed yet.
+**Status:** sign-up, MFA login and expenses work. Deployment is being set up.
 
 ## Documents
 - [Plan and user stories](docs/user-stories.md)
@@ -29,7 +29,7 @@ npm start                            # http://localhost:3000
 While developing, run `npm start` in one terminal and `npm --prefix client run dev` in another.
 
 ## Hosting
-Planned: Azure App Service, Azure DocumentDB and GitHub Actions.
+Render, MongoDB Atlas and GitHub Actions. See [docs/deployment.md](docs/deployment.md).
 
 ## AI tools used
 | Tool | Used for |
