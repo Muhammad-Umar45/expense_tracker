@@ -77,6 +77,11 @@ function createAuthRouter() {
       return res.status(401).json({ error: 'Wrong email or password' });
     }
 
+    // Checked only after the password, so strangers cannot learn which accounts are suspended
+    if (user.status === 'suspended') {
+      return res.status(403).json({ error: 'This account is suspended. Contact support.' });
+    }
+
     const status = await startPendingSession(req, user);
     res.json({ status });
   });

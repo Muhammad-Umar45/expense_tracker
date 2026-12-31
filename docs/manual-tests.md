@@ -78,3 +78,24 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 | 35 | Choose a category | Only that category shows, with its total |pass |
 | 36 | Search for text that does not exist | "No expenses match" |pass |
 | 37 | Download the CSV and open it | It has the listed expenses |pass |
+
+## Admin access
+
+Run the fetch commands in the browser console (F12) while logged in.
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 38 | As a customer: `fetch('/api/admin/users').then(r => console.log(r.status))` | 403 |pass |
+| 39 | Make your account super_admin, then run `fetch('/api/admin/users').then(r => r.json()).then(console.log)` | A list of users with no passwords or secrets |pass |
+| 40 | Suspend a second user with the command below, then use that account | It is logged out and cannot log in |pass |
+| 41 | Activate the second user again | It can log in |pass |
+
+Command for steps 40 and 41 (use the id from step 39, and `active` to undo):
+
+```js
+fetch('/api/admin/users/USER_ID/status', {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ status: 'suspended' }),
+}).then(r => r.json()).then(console.log)
+```

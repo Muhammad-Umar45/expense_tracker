@@ -64,6 +64,9 @@ function createMfaRouter() {
 
     const user = await User.findById(req.session.pendingUserId).select('+mfaSecret');
     if (!user?.mfaSecret) return res.status(400).json({ error: 'Set up MFA first' });
+    if (user.status === 'suspended') {
+      return res.status(403).json({ error: 'This account is suspended. Contact support.' });
+    }
 
     // window 1 allows one period early or late, for clocks that differ a little
     const delta = buildTotp(user.email, decrypt(user.mfaSecret)).validate({ token: code, window: 1 });
