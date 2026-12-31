@@ -2,7 +2,7 @@
 
 A MERN web app for recording personal spending, with multi-factor authentication.
 
-**Status:** sign-up, MFA login and expenses work. Deployment is being set up.
+**Live app:** https://expense-tracker-baw7.onrender.com
 
 ## Documents
 - [Plan and user stories](docs/user-stories.md)
