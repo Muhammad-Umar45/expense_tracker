@@ -4,6 +4,13 @@ A MERN web app for recording personal spending, with multi-factor authentication
 
 **Live app:** https://expense-tracker-baw7.onrender.com
 
+## Features
+- Sign-up and login with a password and an authenticator app code
+- Add, edit and delete expenses
+- Monthly budget with a progress bar
+- Spending by category and over six months
+- Search, filter by category and download as CSV
+
 ## Documents
 - [Plan and user stories](docs/user-stories.md)
 - [Design](docs/design.md)
@@ -34,4 +41,4 @@ Render, MongoDB Atlas and GitHub Actions. See [docs/deployment.md](docs/deployme
 ## AI tools used
 | Tool | Used for |
 |---|---|
-| Claude | Planning, first drafts of the documents and project skeleton |
+| Claude | Planning, documents, most of the application code, tests, deployment pipeline and debugging help |

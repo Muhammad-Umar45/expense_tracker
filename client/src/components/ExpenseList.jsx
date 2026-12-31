@@ -1,16 +1,27 @@
 import { useState } from 'react';
-import { categoryOf, formatDay, money } from '../format.js';
+import { CATEGORIES, categoryOf, formatDay, money } from '../format.js';
+import { downloadCsv } from '../csv.js';
 
-export default function ExpenseList({ expenses, editingId, onEdit, onDelete }) {
+export default function ExpenseList({ expenses, month, editingId, onEdit, onDelete }) {
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('all');
   const [confirming, setConfirming] = useState(null); // the expense waiting for "Confirm"
-  const days = [...new Set(expenses.map((e) => e.date.slice(0, 10)))];
+
+  // Search looks at the note and the category name
+  const shown = expenses.filter(
+    (e) =>
+      (filter === 'all' || e.category === filter) &&
+      `${e.note || ''} ${e.category}`.toLowerCase().includes(search.trim().toLowerCase())
+  );
+  const days = [...new Set(shown.map((e) => e.date.slice(0, 10)))];
+  const filtering = shown.length !== expenses.length;
 
   if (expenses.length === 0) {
     return <p className="empty">Nothing recorded this month. Add your first expense above.</p>;
   }
 
-  return days.map((day) => {
-    const items = expenses.filter((e) => e.date.slice(0, 10) === day);
+  const groups = days.map((day) => {
+    const items = shown.filter((e) => e.date.slice(0, 10) === day);
     return (
       <div className="day" key={day}>
         <h3>
@@ -46,4 +57,28 @@ export default function ExpenseList({ expenses, editingId, onEdit, onDelete }) {
       </div>
     );
   });
+
+  return (
+    <>
+      <div className="tools">
+        <input type="search" placeholder="Search notes" aria-label="Search notes" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <select aria-label="Filter by category" value={filter} onChange={(e) => setFilter(e.target.value)}>
+          <option value="all">All categories</option>
+          {CATEGORIES.map((item) => (
+            <option key={item.id} value={item.id}>{item.label}</option>
+          ))}
+        </select>
+        <button type="button" className="button" disabled={shown.length === 0} onClick={() => downloadCsv(shown, month)}>
+          Download CSV
+        </button>
+      </div>
+      {filtering && shown.length > 0 && (
+        <p className="muted shown">
+          Showing {shown.length} of {expenses.length}: {money(shown.reduce((sum, e) => sum + e.amount, 0))}
+        </p>
+      )}
+      {shown.length === 0 && <p className="empty">No expenses match. Clear the search or choose another category.</p>}
+      {groups}
+    </>
+  );
 }
