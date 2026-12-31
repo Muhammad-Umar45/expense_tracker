@@ -3,8 +3,8 @@
 ## Architecture
 ```mermaid
 flowchart LR
-  U[Browser: React app] -->|HTTPS| A[Azure App Service: Express API + built React files]
-  A --> D[(Azure DocumentDB: MongoDB API)]
+  U[Browser: React app] -->|HTTPS| A[Render: Express API + built React files]
+  A --> D[(MongoDB Atlas)]
   P[Authenticator app] -. 6-digit code typed by user .-> U
   G[GitHub Actions] -->|deploy on merge to main| A
 ```
@@ -52,4 +52,4 @@ Log in (step 2)      Dashboard
 - A correct password only marks the session as "waiting for code".
 - Expense routes require a session that has passed both steps.
 - Login and code attempts are rate limited.
-- Secrets live in Azure App Service settings, never in the repo.
+- Secrets live in Render environment variables, never in the repo.
