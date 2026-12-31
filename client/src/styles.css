@@ -17,7 +17,7 @@ body { margin: 0; }
 h1, h2 { margin: 0; line-height: 1.15; font-family: var(--display); }
 h2 { font-size: 1.3rem; }
 input, select, button { font: inherit; color: inherit; }
-input:not([type='checkbox']), select {
+input:not([type='checkbox'], [type='radio']), select {
   width: 100%; min-width: 0; padding: 0.6rem 0.75rem;
   border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
 }
@@ -56,15 +56,31 @@ code { overflow-wrap: anywhere; }
 .topbar .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 0.9rem; padding-bottom: 0.9rem; }
 .dashboard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1.5rem; padding-bottom: 3rem; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
-.add-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; }
 .month { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
-.month input:not([type='checkbox']) { width: auto; }
+.month input:not([type='checkbox'], [type='radio']) { width: auto; }
 .total { margin: 0; font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.5rem); font-weight: 750; line-height: 1.1; color: var(--deep); overflow-wrap: anywhere; }
-.scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th { text-align: left; border-bottom: 2px solid var(--ink); }
-th, td { padding: 0.65rem 0.5rem; }
-td { border-bottom: 1px solid var(--line); }
+.field input.amount { font-family: var(--display); font-size: 1.8rem; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; padding: 0; margin: 0; }
+.chips legend { font-weight: 600; margin-bottom: 0.3rem; }
+.chips label { position: relative; }
+.chips input { position: absolute; opacity: 0; }
+.chips span { display: block; padding: 0.35rem 0.85rem; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; }
+.chips input:checked + span { background: var(--tone); border-color: var(--tone); color: #fff; }
+.chips input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; }
+.row { display: flex; gap: 0.5rem; }
+.row .primary { flex: 1; }
+.day h3 { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 1rem 0 0.4rem; border-bottom: 2px solid var(--ink); font-size: 0.95rem; }
+.day ul { list-style: none; margin: 0; padding: 0; }
+.day li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.75rem; align-items: center; padding: 0.7rem 0.25rem; border-bottom: 1px solid var(--line); }
+.day li.selected { background: #fdf3dc; }
+.dot { width: 12px; height: 12px; border-radius: 3px; }
+.what { display: grid; overflow-wrap: anywhere; }
+.what small { color: var(--muted); }
+.value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 0.3rem; min-width: 7.5rem; justify-content: flex-end; }
+.link.danger { color: #b03a32; font-weight: 700; }
+.empty { color: var(--muted); text-align: center; padding: 2.5rem 1rem; margin: 0; }
 
 @media (max-width: 760px) {
   .auth { grid-template-columns: minmax(0, 1fr); align-content: start; }
@@ -72,11 +88,8 @@ td { border-bottom: 1px solid var(--line); }
   .intro h1 { font-size: 1.6rem; max-width: none; }
 }
 
-/* Small phones: each expense becomes a short block so nothing is cut off */
+/* Small phones: the buttons move under each expense */
 @media (max-width: 600px) {
-  thead { display: none; }
-  tr { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-  td { border: 0; padding: 0; overflow-wrap: anywhere; }
-  td:nth-child(4) { grid-column: 2; grid-row: 1; font-weight: 700; text-align: right; }
-  td:nth-child(5) { grid-column: 2; text-align: right; }
+  .day li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .actions { grid-column: 2 / -1; justify-content: flex-start; }
 }
