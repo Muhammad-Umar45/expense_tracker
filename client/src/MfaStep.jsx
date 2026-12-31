@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 
-export default function MfaStep({ needsSetup, onDone }) {
+export default function MfaStep({ needsSetup, onDone, onExpired }) {
   const [setup, setSetup] = useState(null);
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
@@ -20,6 +20,11 @@ export default function MfaStep({ needsSetup, onDone }) {
       const data = await api('/api/mfa/verify', { code });
       onDone(data.status);
     } catch (err) {
+      // A 401 can mean a wrong code or an expired password step, so ask the server which
+      if (err.status === 401) {
+        const session = await api('/api/auth/me').catch(() => null);
+        if (session?.status === 'anonymous') return onExpired();
+      }
       setError(err.message);
       setCode('');
     }

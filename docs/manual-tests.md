@@ -36,3 +36,9 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 | 18 | Add an expense dated last month | It is shown under that month |pass |
 | 19 | Refresh the page | Expenses are still there |pass |
 | 20 | Log in as another user | The first user's expenses are not shown |pass |
+
+## Bugs found after go-live
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 21 | Enter your password, wait 6 minutes, then enter the code | Login form returns with a "timed out" message | |
