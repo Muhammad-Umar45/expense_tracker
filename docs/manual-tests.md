@@ -42,3 +42,11 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 | # | Step | Expected | Result |
 |---|---|---|---|
 | 21 | Enter your password, wait 6 minutes, then enter the code | Login form returns with a "timed out" message | |
+
+## Editing
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 22 | Click Edit, change the amount and save | The list and total show the new amount | |
+| 23 | Click Edit, then Cancel | Nothing changes | |
+| 24 | Click Delete, then Keep | The expense stays | |
