@@ -4,6 +4,7 @@ import { money, today } from './format.js';
 import ExpenseForm from './components/ExpenseForm.jsx';
 import ExpenseList from './components/ExpenseList.jsx';
 import Budget from './components/Budget.jsx';
+import { CategoryChart, TrendChart } from './components/Charts.jsx';
 
 export default function Dashboard({ onSessionEnd }) {
   const [month, setMonth] = useState(today().slice(0, 7));
@@ -88,6 +89,11 @@ export default function Dashboard({ onSessionEnd }) {
           </>
         )}
       </section>
+
+      <div className="charts">
+        <CategoryChart expenses={loading ? [] : list.expenses} total={list.total} />
+        <TrendChart month={month} version={version} onSelect={changeMonth} onError={showError} />
+      </div>
     </>
   );
 }

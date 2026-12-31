@@ -111,3 +111,25 @@ test('editing rejects a bad amount', async () => {
   const res = await agent.put(`/api/expenses/${id}`).send({ ...valid, amount: '-1' });
   expect(res.status).toBe(400);
 });
+
+test('adds up six months of totals for my expenses only', async () => {
+  const find = jest.spyOn(Expense, 'find').mockReturnValue({
+    sort: () =>
+      Promise.resolve([
+        { amount: 100, date: new Date('2026-07-03') },
+        { amount: 200, date: new Date('2026-12-01') },
+        { amount: 300, date: new Date('2026-12-30') },
+      ]),
+  });
+  const agent = await fullLogin();
+  const { body } = await agent.get('/api/expenses/trend?month=2026-12');
+  expect(body.months).toHaveLength(6);
+  expect(body.months[0]).toEqual({ month: '2026-07', total: 100 });
+  expect(body.months[5]).toEqual({ month: '2026-12', total: 500 });
+  expect(find.mock.calls[0][0].userId).toBe('user1');
+});
+
+test('trend rejects a bad month', async () => {
+  const agent = await fullLogin();
+  expect((await agent.get('/api/expenses/trend?month=abc')).status).toBe(400);
+});
