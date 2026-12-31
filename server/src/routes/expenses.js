@@ -55,6 +55,32 @@ function createExpenseRouter() {
     res.json({ expenses, total });
   });
 
+  // Totals for the six months ending with the chosen month
+  router.get('/trend', async (req, res) => {
+    const { month } = req.query;
+    const last = typeof month === 'string' && /^\d{4}-\d{2}$/.test(month) && toDate(`${month}-01`);
+    if (!last) return res.status(400).json({ error: 'Month must look like 2026-12' });
+
+    const months = [-5, -4, -3, -2, -1, 0].map((offset) => {
+      const day = new Date(last);
+      day.setUTCMonth(day.getUTCMonth() + offset);
+      return { month: day.toISOString().slice(0, 7), total: 0 };
+    });
+    const end = new Date(last);
+    end.setUTCMonth(end.getUTCMonth() + 1);
+
+    const expenses = await Expense.find({
+      userId: req.session.userId,
+      date: { $gte: new Date(`${months[0].month}-01T00:00:00Z`), $lt: end },
+    }).sort({ date: 1 });
+
+    for (const expense of expenses) {
+      const entry = months.find((item) => item.month === expense.date.toISOString().slice(0, 7));
+      if (entry) entry.total += expense.amount;
+    }
+    res.json({ months });
+  });
+
   router.post('/', async (req, res) => {
     const { values, error } = readExpense(req.body);
     if (error) return res.status(400).json({ error });

@@ -60,3 +60,12 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 | 27 | Set a budget below the total | Red bar and the amount over |pass |
 | 28 | Refresh the page | The budget is still there |pass |
 | 29 | Remove the budget | "No monthly budget set" |pass |
+
+## Charts
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 30 | Add expenses in two categories | Both bars show and the percentages make about 100 |pass |
+| 31 | Add an expense dated last month | Last month gets a column |pass |
+| 32 | Click last month's column | The list shows that month |pass |
+| 33 | Delete an expense | Both charts update pass| |
