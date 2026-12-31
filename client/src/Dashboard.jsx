@@ -66,8 +66,9 @@ export default function Dashboard({ onSessionEnd }) {
 
   return (
     <>
+      <section className="panel">
       <h2>Add an expense</h2>
-      <form onSubmit={add}>
+      <form className="add-form" onSubmit={add}>
         <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount (Rs)" aria-label="Amount" value={form.amount} onChange={change} required />{' '}
         <select name="category" aria-label="Category" value={form.category} onChange={change}>
           {CATEGORIES.map((category) => (
@@ -76,21 +77,22 @@ export default function Dashboard({ onSessionEnd }) {
         </select>{' '}
         <input name="date" type="date" aria-label="Date" value={form.date} onChange={change} required />{' '}
         <input name="note" placeholder="Note (optional)" aria-label="Note" maxLength={200} value={form.note} onChange={change} />{' '}
-        <button type="submit">Add</button>
+        <button type="submit" className="button primary">Add</button>
       </form>
-      {error && <p role="alert">{error}</p>}
+      {error && <p className="alert" role="alert">{error}</p>}
+      </section>
 
+      <section className="panel">
       <h2>Expenses</h2>
-      <label>
+      <label className="month">
         Month <input type="month" value={month} onChange={(e) => e.target.value && setMonth(e.target.value)} />
       </label>
-      <p>
-        <strong>Total: {money(list.total)}</strong>
-      </p>
+      <p className="total">{money(list.total)}</p>
       {list.expenses.length === 0 ? (
         <p>No expenses for this month.</p>
       ) : (
-        <table cellPadding="6">
+        <div className="scroll">
+        <table>
           <thead>
             <tr>
               <th>Date</th>
@@ -108,13 +110,15 @@ export default function Dashboard({ onSessionEnd }) {
                 <td>{expense.note}</td>
                 <td>{money(expense.amount)}</td>
                 <td>
-                  <button onClick={() => remove(expense._id)}>Delete</button>
+                  <button className="link" onClick={() => remove(expense._id)}>Delete</button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
+      </section>
     </>
   );
 }
