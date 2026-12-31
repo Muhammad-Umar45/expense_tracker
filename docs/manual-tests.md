@@ -50,3 +50,13 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 | 22 | Click Edit, change the amount and save | The list and total show the new amount | |
 | 23 | Click Edit, then Cancel | Nothing changes | |
 | 24 | Click Delete, then Keep | The expense stays | |
+
+## Budget
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 25 | Set a budget higher than the total | Green bar and the amount left |pass |
+| 26 | Set a budget just above the total | Bar turns amber |pass |
+| 27 | Set a budget below the total | Red bar and the amount over |pass |
+| 28 | Refresh the page | The budget is still there |pass |
+| 29 | Remove the budget | "No monthly budget set" |pass |

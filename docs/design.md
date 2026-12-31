@@ -34,6 +34,7 @@ Log in (step 2)      Dashboard
 | passwordHash | string | bcrypt, never the plain password |
 | mfaSecret | string | encrypted before saving |
 | mfaEnabled | boolean | true after the first correct code |
+| monthlyBudget | integer | in paisa, 0 when not set |
 | mfaLastStep | number | time period of the last code used |
 | createdAt | date | |
 

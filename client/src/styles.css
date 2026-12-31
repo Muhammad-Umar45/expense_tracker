@@ -82,6 +82,16 @@ code { overflow-wrap: anywhere; }
 .link.danger { color: #b03a32; font-weight: 700; }
 .empty { color: var(--muted); text-align: center; padding: 2.5rem 1rem; margin: 0; }
 
+/* Monthly budget */
+.track { height: 12px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); overflow: hidden; }
+.track div { height: 100%; background: #2f8f6b; transition: width 0.4s; }
+.budget.near .track div { background: var(--accent); }
+.budget.over .track div { background: #b03a32; }
+.budget.over .budget-text span { color: #b03a32; font-weight: 700; }
+.budget-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; }
+.budget-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.budget-form input:not([type='checkbox'], [type='radio']) { width: 14rem; }
+
 @media (max-width: 760px) {
   .auth { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .intro .secure, .intro h1 + p { display: none; }
