@@ -69,3 +69,12 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 | 31 | Add an expense dated last month | Last month gets a column |pass |
 | 32 | Click last month's column | The list shows that month |pass |
 | 33 | Delete an expense | Both charts update pass| |
+
+## Search, filter and download
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 34 | Search for part of a note | Only matching expenses show |pass |
+| 35 | Choose a category | Only that category shows, with its total |pass |
+| 36 | Search for text that does not exist | "No expenses match" |pass |
+| 37 | Download the CSV and open it | It has the listed expenses |pass |

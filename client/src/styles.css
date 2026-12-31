@@ -104,6 +104,12 @@ code { overflow-wrap: anywhere; }
 .trend .current { color: var(--ink); font-weight: 700; }
 .trend .current .column span { background: var(--deep); }
 
+/* Search, filter and download */
+.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.tools input:not([type='checkbox'], [type='radio']) { flex: 1 1 180px; width: auto; }
+.tools select { flex: 0 1 180px; width: auto; }
+.shown { margin: 0.6rem 0 0; }
+
 @media (max-width: 760px) {
   .auth { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .intro .secure, .intro h1 + p { display: none; }

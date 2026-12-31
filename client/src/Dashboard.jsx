@@ -84,7 +84,7 @@ export default function Dashboard({ onSessionEnd }) {
             <p className="total">{money(list.total)}</p>
             <Budget total={list.total} onError={showError} />
             <div>
-              <ExpenseList expenses={list.expenses} editingId={editing?._id} onEdit={edit} onDelete={remove} />
+              <ExpenseList expenses={list.expenses} month={month} editingId={editing?._id} onEdit={edit} onDelete={remove} />
             </div>
           </>
         )}
