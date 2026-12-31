@@ -3,6 +3,7 @@ import { api } from './api.js';
 import { money, today } from './format.js';
 import ExpenseForm from './components/ExpenseForm.jsx';
 import ExpenseList from './components/ExpenseList.jsx';
+import Budget from './components/Budget.jsx';
 
 export default function Dashboard({ onSessionEnd }) {
   const [month, setMonth] = useState(today().slice(0, 7));
@@ -80,6 +81,7 @@ export default function Dashboard({ onSessionEnd }) {
         ) : (
           <>
             <p className="total">{money(list.total)}</p>
+            <Budget total={list.total} onError={showError} />
             <div>
               <ExpenseList expenses={list.expenses} editingId={editing?._id} onEdit={edit} onDelete={remove} />
             </div>
