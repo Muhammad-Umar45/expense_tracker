@@ -38,6 +38,13 @@ function createApp({ sessionStore } = {}) {
       cookie: { httpOnly: true, sameSite: 'lax', secure: isProduction, maxAge: 30 * 60 * 1000 },
     })
   );
+  // Changing the session sends the cookie again, so the 30 minutes count from the last request.
+  // The 5 minute code step has no userId yet, so it is never extended.
+  app.use('/api', (req, res, next) => {
+    if (req.session.userId) req.session.lastSeen = Date.now();
+    next();
+  });
+
   app.use('/api/auth', createAuthRouter());
   app.use('/api/mfa', createMfaRouter());
   app.use('/api/expenses', createExpenseRouter());

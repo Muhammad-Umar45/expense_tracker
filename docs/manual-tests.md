@@ -126,3 +126,10 @@ fetch('/api/admin/users/USER_ID/status', {
 | 51 | Log in on a wide screen | Sidebar on the left, add form and expense list side by side |pass |
 | 52 | Open My expenses, Plans and Admin panel from the sidebar | Each page opens and its link is highlighted |pass |
 | 53 | Make the window phone width | Links move to the top and nothing scrolls sideways |pass |
+
+## Session timeout
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 54 | Log in, keep using the app for more than 30 minutes | Still logged in | |
+| 55 | Log in, leave the app untouched for more than 30 minutes, then add an expense | Sent back to the login screen | |
