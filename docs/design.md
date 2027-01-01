@@ -56,3 +56,11 @@ Log in (step 2)      Dashboard
 - Expense routes require a session that has passed both steps.
 - Login and code attempts are rate limited.
 - Secrets live in Render environment variables, never in the repo.
+
+## Plans and subscriptions
+
+- Two plans: Free (50 new expenses a month) and Pro (no limit). A super admin can change the Pro price and both limits.
+- The server checks the limit when an expense is added. Editing and viewing are never blocked.
+- The month is a calendar month in UTC, counted from when the expense was added. Deleting one frees its place.
+- Pro has an end date. After it, the account behaves as Free without any scheduled job.
+- There is no online payment yet. A super admin gives Pro by hand, and the action is logged.

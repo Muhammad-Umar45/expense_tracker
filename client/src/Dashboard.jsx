@@ -4,6 +4,7 @@ import { money, today } from './format.js';
 import ExpenseForm from './components/ExpenseForm.jsx';
 import ExpenseList from './components/ExpenseList.jsx';
 import Budget from './components/Budget.jsx';
+import PlanUsage from './components/PlanUsage.jsx';
 import { CategoryChart, TrendChart } from './components/Charts.jsx';
 
 export default function Dashboard({ onSessionEnd }) {
@@ -69,6 +70,7 @@ export default function Dashboard({ onSessionEnd }) {
 
   return (
     <>
+      <PlanUsage version={version} />
       <ExpenseForm key={editing?._id || 'new'} editing={editing} onSave={save} onCancel={() => setEditing(null)} />
       {error && <p className="alert" role="alert">{error}</p>}
 

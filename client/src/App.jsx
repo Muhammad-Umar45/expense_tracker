@@ -3,6 +3,7 @@ import AuthLayout from './AuthLayout.jsx';
 import AuthForm from './AuthForm.jsx';
 import MfaStep from './MfaStep.jsx';
 import Home from './Home.jsx';
+import Pricing from './Pricing.jsx';
 import { api } from './api.js';
 
 export default function App() {
@@ -35,6 +36,8 @@ export default function App() {
   }
 
   if (status === 'loading') return <p className="loading">Loading...</p>;
+
+  if (window.location.pathname === '/pricing') return <Pricing loggedIn={status === 'authenticated'} />;
 
   if (status === 'authenticated') return <Home onSessionEnd={endSession} onLogout={logout} />;
 

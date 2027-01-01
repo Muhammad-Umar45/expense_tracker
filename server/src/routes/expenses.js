@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Expense = require('../models/Expense');
 const requireAuth = require('../middleware/requireAuth');
+const { getUsage } = require('../utils/plans');
 
 // Turns text such as "250.5" into 25050 paisa. Returns null if it is not a valid amount.
 function toPaisa(value) {
@@ -84,6 +85,14 @@ function createExpenseRouter() {
   router.post('/', async (req, res) => {
     const { values, error } = readExpense(req.body);
     if (error) return res.status(400).json({ error });
+
+    // The plan limit is checked here, so it cannot be skipped from the browser
+    const { plan, full } = await getUsage(req.user);
+    if (full) {
+      return res.status(403).json({
+        error: `Your ${plan.name} plan allows ${plan.expenseLimit} new expenses a month. See Plans to upgrade.`,
+      });
+    }
 
     // The owner comes from the session, never from the request body
     const expense = await Expense.create({ userId: req.session.userId, ...values });

@@ -108,3 +108,13 @@ fetch('/api/admin/users/USER_ID/status', {
 | 43 | Suspend another user and confirm | Badge shows Suspended and the log has a new line |pass |
 | 44 | Activate that user | Badge shows Active and the log has a new line |pass |
 | 45 | Log in as a customer and open /admin | "You do not have access" |pass |
+
+## Plans
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 46 | Log out and open /pricing | Free and Pro show with prices |pass |
+| 47 | As super admin, set the Free limit to 2 and save | Pricing page shows 2 and the log has a new line |pass |
+| 48 | As a Free user with 2 expenses this month, add another | Refused with the plan limit message |pass |
+| 49 | Give that user Pro for 1 month, then add again | Saved, and the user sees the Pro end date |pass |
+| 50 | Move the user to Free, then set the limit back to 50 | Limit applies again, then the user can add |pass |
