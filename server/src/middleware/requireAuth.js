@@ -6,7 +6,7 @@ async function requireAuth(req, res, next) {
   if (!req.session.userId) {
     return res.status(401).json({ error: 'Please log in' });
   }
-  const user = await User.findById(req.session.userId).select('email role status');
+  const user = await User.findById(req.session.userId).select('email role status plan planExpiresAt');
   if (!user || user.status === 'suspended') {
     return req.session.destroy(() => res.status(401).json({ error: 'Please log in' }));
   }

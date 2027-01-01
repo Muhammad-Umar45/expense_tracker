@@ -138,3 +138,16 @@ td { border-bottom: 1px solid var(--line); }
   .day li { grid-template-columns: auto minmax(0, 1fr) auto; }
   .actions { grid-column: 2 / -1; justify-content: flex-start; }
 }
+
+/* Plans */
+.intro a { color: inherit; justify-self: start; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+.plans ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; align-content: start; }
+.price { margin: 0; font-family: var(--display); font-size: 2.2rem; font-weight: 750; color: var(--deep); }
+.price span { font-family: inherit; font-size: 1rem; font-weight: 400; }
+.plan-usage { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+.plan-usage.full { padding: 0.6rem 0.8rem; border-radius: 8px; background: #fbe9e7; color: #8c2b25; }
+.plan-usage a { color: inherit; }
+.plan-form { display: flex; flex-wrap: wrap; align-items: end; gap: 0.9rem; }
+.plan-form strong { min-width: 3rem; padding-bottom: 0.6rem; }
+.admin-table select { padding: 0.25rem; }

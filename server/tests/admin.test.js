@@ -3,6 +3,8 @@ const bcrypt = require('bcryptjs');
 const OTPAuth = require('otpauth');
 const createApp = require('../src/app');
 const User = require('../src/models/User');
+const Plan = require('../src/models/Plan');
+const Expense = require('../src/models/Expense');
 const AuditLog = require('../src/models/AuditLog');
 const { encrypt } = require('../src/utils/encrypt');
 
@@ -33,6 +35,10 @@ beforeEach(() => {
     .spyOn(User, 'findOneAndUpdate')
     .mockReturnValue({ select: () => Promise.resolve({ email: 'other@example.com' }) });
   jest.spyOn(AuditLog, 'create').mockResolvedValue({});
+});
+beforeEach(() => {
+  jest.spyOn(Plan, 'find').mockResolvedValue([]);
+  jest.spyOn(Expense, 'countDocuments').mockResolvedValue(0);
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -67,7 +73,7 @@ test('a support admin can list users but not suspend them', async () => {
 test('the list never asks for secrets', async () => {
   const agent = await fullLogin('super_admin');
   await agent.get('/api/admin/users');
-  expect(User.find).toHaveBeenCalledWith({}, 'email role status mfaEnabled createdAt');
+  expect(User.find).toHaveBeenCalledWith({}, 'email role status mfaEnabled createdAt plan planExpiresAt');
 });
 
 test('a super admin can suspend another user, but not themselves', async () => {
@@ -106,7 +112,14 @@ test('a customer cannot read the audit log', async () => {
   expect((await agent.get('/api/admin/audit')).status).toBe(403);
 });
 
-test('account returns only the email and role', async () => {
+test('account returns the email, role and plan usage', async () => {
   const agent = await fullLogin();
-  expect((await agent.get('/api/account')).body).toEqual({ email: login.email, role: 'customer' });
+  expect((await agent.get('/api/account')).body).toEqual({
+    email: login.email,
+    role: 'customer',
+    plan: 'Free',
+    planExpiresAt: null,
+    used: 0,
+    limit: 50,
+  });
 });

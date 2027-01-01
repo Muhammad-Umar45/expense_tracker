@@ -4,6 +4,7 @@ const OTPAuth = require('otpauth');
 const createApp = require('../src/app');
 const User = require('../src/models/User');
 const Expense = require('../src/models/Expense');
+const Plan = require('../src/models/Plan');
 const { encrypt } = require('../src/utils/encrypt');
 
 process.env.MFA_ENCRYPTION_KEY = 'a'.repeat(64); // test value only
@@ -25,6 +26,8 @@ beforeEach(() => {
   jest.spyOn(User, 'findOne').mockImplementation(query);
   jest.spyOn(User, 'findById').mockImplementation(query);
   jest.spyOn(User, 'updateOne').mockResolvedValue({ modifiedCount: 1 });
+  jest.spyOn(Plan, 'find').mockResolvedValue([]);
+  jest.spyOn(Expense, 'countDocuments').mockResolvedValue(0);
 });
 afterEach(() => jest.restoreAllMocks());
 

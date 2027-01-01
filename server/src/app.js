@@ -7,6 +7,7 @@ const createMfaRouter = require('./routes/mfa');
 const createExpenseRouter = require('./routes/expenses');
 const createBudgetRouter = require('./routes/budget');
 const createAdminRouter = require('./routes/admin');
+const createPlanRouter = require('./routes/plans');
 const createAccountRouter = require('./routes/account');
 
 function createApp({ sessionStore } = {}) {
@@ -42,6 +43,7 @@ function createApp({ sessionStore } = {}) {
   app.use('/api/expenses', createExpenseRouter());
   app.use('/api/budget', createBudgetRouter());
   app.use('/api/admin', createAdminRouter());
+  app.use('/api/plans', createPlanRouter());
   app.use('/api/account', createAccountRouter());
 
   // Unknown API routes return JSON, not the React page
