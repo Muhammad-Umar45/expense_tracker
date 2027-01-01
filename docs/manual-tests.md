@@ -99,3 +99,12 @@ fetch('/api/admin/users/USER_ID/status', {
   body: JSON.stringify({ status: 'suspended' }),
 }).then(r => r.json()).then(console.log)
 ```
+
+## Admin panel
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 42 | Log in as super admin and click Admin panel | Counts, users and audit log show |pass |
+| 43 | Suspend another user and confirm | Badge shows Suspended and the log has a new line |pass |
+| 44 | Activate that user | Badge shows Active and the log has a new line |pass |
+| 45 | Log in as a customer and open /admin | "You do not have access" |pass |

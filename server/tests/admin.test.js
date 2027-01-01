@@ -3,6 +3,7 @@ const bcrypt = require('bcryptjs');
 const OTPAuth = require('otpauth');
 const createApp = require('../src/app');
 const User = require('../src/models/User');
+const AuditLog = require('../src/models/AuditLog');
 const { encrypt } = require('../src/utils/encrypt');
 
 process.env.MFA_ENCRYPTION_KEY = 'a'.repeat(64); // test value only
@@ -27,6 +28,11 @@ beforeEach(() => {
   jest.spyOn(User, 'findById').mockImplementation(query);
   jest.spyOn(User, 'updateOne').mockResolvedValue({ modifiedCount: 1, matchedCount: 1 });
   jest.spyOn(User, 'find').mockReturnValue({ sort: () => ({ limit: () => Promise.resolve([]) }) });
+  jest.spyOn(User, 'countDocuments').mockImplementation(async (filter) => (filter ? 1 : 5));
+  jest
+    .spyOn(User, 'findOneAndUpdate')
+    .mockReturnValue({ select: () => Promise.resolve({ email: 'other@example.com' }) });
+  jest.spyOn(AuditLog, 'create').mockResolvedValue({});
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -67,7 +73,12 @@ test('the list never asks for secrets', async () => {
 test('a super admin can suspend another user, but not themselves', async () => {
   const agent = await fullLogin('super_admin');
   expect((await suspend(agent)).status).toBe(200);
-  expect(User.updateOne).toHaveBeenLastCalledWith({ _id: otherId }, { status: 'suspended' });
+  expect(User.findOneAndUpdate).toHaveBeenLastCalledWith({ _id: otherId }, { status: 'suspended' });
+  expect(AuditLog.create).toHaveBeenCalledWith({
+    actorEmail: login.email,
+    action: 'suspended',
+    targetEmail: 'other@example.com',
+  });
   expect((await suspend(agent, 'user1')).status).toBe(400);
 });
 
@@ -82,4 +93,20 @@ test('a suspended user cannot log in', async () => {
   user.status = 'suspended';
   const res = await request(createApp()).post('/api/auth/login').send(login);
   expect(res.status).toBe(403);
+});
+
+test('returns counts with the user list', async () => {
+  const agent = await fullLogin('super_admin');
+  const res = await agent.get('/api/admin/users');
+  expect(res.body.counts).toEqual({ total: 5, suspended: 1, active: 4 });
+});
+
+test('a customer cannot read the audit log', async () => {
+  const agent = await fullLogin();
+  expect((await agent.get('/api/admin/audit')).status).toBe(403);
+});
+
+test('account returns only the email and role', async () => {
+  const agent = await fullLogin();
+  expect((await agent.get('/api/account')).body).toEqual({ email: login.email, role: 'customer' });
 });
