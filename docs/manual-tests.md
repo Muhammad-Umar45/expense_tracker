@@ -41,15 +41,15 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 
 | # | Step | Expected | Result |
 |---|---|---|---|
-| 21 | Enter your password, wait 6 minutes, then enter the code | Login form returns with a "timed out" message | |
+| 21 | Enter your password, wait 6 minutes, then enter the code | Login form returns with a "timed out" message |pass |
 
 ## Editing
 
 | # | Step | Expected | Result |
 |---|---|---|---|
-| 22 | Click Edit, change the amount and save | The list and total show the new amount | |
-| 23 | Click Edit, then Cancel | Nothing changes | |
-| 24 | Click Delete, then Keep | The expense stays | |
+| 22 | Click Edit, change the amount and save | The list and total show the new amount |pass |
+| 23 | Click Edit, then Cancel | Nothing changes |pass |
+| 24 | Click Delete, then Keep | The expense stays |pass |
 
 ## Budget
 
@@ -68,7 +68,7 @@ Use Microsoft Authenticator or Google Authenticator. Sign up with a new email.
 | 30 | Add expenses in two categories | Both bars show and the percentages make about 100 |pass |
 | 31 | Add an expense dated last month | Last month gets a column |pass |
 | 32 | Click last month's column | The list shows that month |pass |
-| 33 | Delete an expense | Both charts update pass| |
+| 33 | Delete an expense | Both charts update pass|pass |
 
 ## Search, filter and download
 
@@ -131,5 +131,5 @@ fetch('/api/admin/users/USER_ID/status', {
 
 | # | Step | Expected | Result |
 |---|---|---|---|
-| 54 | Log in, keep using the app for more than 30 minutes | Still logged in | |
-| 55 | Log in, leave the app untouched for more than 30 minutes, then add an expense | Sent back to the login screen | |
+| 54 | Log in, keep using the app for more than 30 minutes | Still logged in |pass |
+| 55 | Log in, leave the app untouched for more than 30 minutes, then add an expense | Sent back to the login screen |pass |
