@@ -10,17 +10,22 @@ A MERN web app for recording personal spending, with multi-factor authentication
 - Monthly budget with a progress bar
 - Spending by category and over six months
 - Search, filter by category and download as CSV
+- Free and Pro plans with a monthly limit and a pricing page (no online payment yet)
+- Admin panel: suspend or activate users, manage plans and prices, and see an audit log
+- Sidebar layout that also works on phones
 
 ## Documents
 - [Plan and user stories](docs/user-stories.md)
 - [Design](docs/design.md)
+- [Manual test checklist](docs/manual-tests.md)
+- [Deployment](docs/deployment.md)
 
 ## Project layout
 | Folder | Contents |
 |---|---|
 | `client/` | React frontend (Vite) |
 | `server/` | Express backend and MongoDB models |
-| `docs/` | Plan and design |
+| `docs/` | Plan, design, tests and deployment |
 
 ## Running locally
 Needs Node.js 22.9 or newer, and MongoDB (local or hosted).
