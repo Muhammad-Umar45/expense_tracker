@@ -6,6 +6,7 @@ const createAuthRouter = require('./routes/auth');
 const createMfaRouter = require('./routes/mfa');
 const createExpenseRouter = require('./routes/expenses');
 const createBudgetRouter = require('./routes/budget');
+const createAdminRouter = require('./routes/admin');
 
 function createApp({ sessionStore } = {}) {
   const isProduction = process.env.NODE_ENV === 'production';
@@ -39,6 +40,7 @@ function createApp({ sessionStore } = {}) {
   app.use('/api/mfa', createMfaRouter());
   app.use('/api/expenses', createExpenseRouter());
   app.use('/api/budget', createBudgetRouter());
+  app.use('/api/admin', createAdminRouter());
 
   // Unknown API routes return JSON, not the React page
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));

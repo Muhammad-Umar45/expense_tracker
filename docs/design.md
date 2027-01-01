@@ -35,6 +35,8 @@ Log in (step 2)      Dashboard
 | mfaSecret | string | encrypted before saving |
 | mfaEnabled | boolean | true after the first correct code |
 | monthlyBudget | integer | in paisa, 0 when not set |
+| role | string | customer, support_admin or super_admin |
+| status | string | active or suspended |
 | mfaLastStep | number | time period of the last code used |
 | createdAt | date | |
 
