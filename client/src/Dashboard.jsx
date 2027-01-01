@@ -71,26 +71,28 @@ export default function Dashboard({ onSessionEnd }) {
   return (
     <>
       <PlanUsage version={version} />
-      <ExpenseForm key={editing?._id || 'new'} editing={editing} onSave={save} onCancel={() => setEditing(null)} />
       {error && <p className="alert" role="alert">{error}</p>}
 
-      <section className="panel">
-        <h2>Expenses</h2>
-        <label className="month">
-          Month <input type="month" value={month} onChange={(e) => e.target.value && changeMonth(e.target.value)} />
-        </label>
-        {loading ? (
-          <p className="muted">Loading your expenses...</p>
-        ) : (
-          <>
-            <p className="total">{money(list.total)}</p>
-            <Budget total={list.total} onError={showError} />
-            <div>
-              <ExpenseList expenses={list.expenses} month={month} editingId={editing?._id} onEdit={edit} onDelete={remove} />
-            </div>
-          </>
-        )}
-      </section>
+      <div className="board">
+        <ExpenseForm key={editing?._id || 'new'} editing={editing} onSave={save} onCancel={() => setEditing(null)} />
+        <section className="panel">
+          <h2>Expenses</h2>
+          <label className="month">
+            Month <input type="month" value={month} onChange={(e) => e.target.value && changeMonth(e.target.value)} />
+          </label>
+          {loading ? (
+            <p className="muted">Loading your expenses...</p>
+          ) : (
+            <>
+              <p className="total">{money(list.total)}</p>
+              <Budget total={list.total} onError={showError} />
+              <div>
+                <ExpenseList expenses={list.expenses} month={month} editingId={editing?._id} onEdit={edit} onDelete={remove} />
+              </div>
+            </>
+          )}
+        </section>
+      </div>
 
       <div className="charts">
         <CategoryChart expenses={loading ? [] : list.expenses} total={list.total} />

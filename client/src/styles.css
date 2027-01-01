@@ -118,7 +118,6 @@ th, td { padding: 0.65rem 0.5rem; }
 td { border-bottom: 1px solid var(--line); }
 .topbar nav { display: flex; align-items: center; gap: 1rem; }
 .topbar a { color: #fff; }
-.wrap.wide { max-width: 1200px; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; }
 .stats strong { font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--deep); }
 .admin-table td { overflow-wrap: anywhere; }
@@ -151,3 +150,31 @@ td { border-bottom: 1px solid var(--line); }
 .plan-form { display: flex; flex-wrap: wrap; align-items: end; gap: 0.9rem; }
 .plan-form strong { min-width: 3rem; padding-bottom: 0.6rem; }
 .admin-table select { padding: 0.25rem; }
+
+/* App layout: sidebar and full-width page */
+.shell { min-height: 100vh; display: grid; grid-template-columns: 232px minmax(0, 1fr); align-items: start; }
+.sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem 1rem; background: var(--deep); color: #fff; }
+.sidebar .brand { padding: 0 0.75rem; }
+.sidebar nav { display: flex; flex-direction: column; gap: 0.25rem; }
+.sidebar a { color: #fff; text-decoration: none; padding: 0.55rem 0.75rem; border-radius: 8px; }
+.sidebar a:hover { background: rgb(255 255 255 / 0.08); }
+.sidebar a[aria-current] { background: rgb(255 255 255 / 0.14); box-shadow: inset 4px 0 0 var(--accent); font-weight: 700; }
+.who { margin-top: auto; display: grid; gap: 0.6rem; }
+.email { font-size: 0.9rem; opacity: 0.8; overflow-wrap: anywhere; }
+.content { width: 100%; max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem 3rem; align-content: start; }
+.board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+
+@media (min-width: 1150px) {
+  .board { grid-template-columns: 380px minmax(0, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .shell { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1rem; }
+  .sidebar .brand { padding: 0; }
+  .sidebar nav { order: 3; width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .sidebar a[aria-current] { box-shadow: inset 0 -3px 0 var(--accent); }
+  .who { margin: 0; }
+  .email { display: none; }
+  .content { padding: 1.25rem 1rem 3rem; }
+}

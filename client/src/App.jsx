@@ -37,9 +37,9 @@ export default function App() {
 
   if (status === 'loading') return <p className="loading">Loading...</p>;
 
-  if (window.location.pathname === '/pricing') return <Pricing loggedIn={status === 'authenticated'} />;
-
   if (status === 'authenticated') return <Home onSessionEnd={endSession} onLogout={logout} />;
+
+  if (window.location.pathname === '/pricing') return <Pricing />;
 
   return (
     <AuthLayout>
