@@ -118,3 +118,11 @@ fetch('/api/admin/users/USER_ID/status', {
 | 48 | As a Free user with 2 expenses this month, add another | Refused with the plan limit message |pass |
 | 49 | Give that user Pro for 1 month, then add again | Saved, and the user sees the Pro end date |pass |
 | 50 | Move the user to Free, then set the limit back to 50 | Limit applies again, then the user can add |pass |
+
+## Layout
+
+| # | Step | Expected | Result |
+|---|---|---|---|
+| 51 | Log in on a wide screen | Sidebar on the left, add form and expense list side by side |pass |
+| 52 | Open My expenses, Plans and Admin panel from the sidebar | Each page opens and its link is highlighted |pass |
+| 53 | Make the window phone width | Links move to the top and nothing scrolls sideways |pass |
